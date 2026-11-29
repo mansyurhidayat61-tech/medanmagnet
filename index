@@ -72,7 +72,7 @@
         linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-mid) 55%, var(--bg-deep) 100%);
     }
 
-    /* Loading Screen (Fitur Global #8) */
+    /* Loading Screen */
     #loading-screen {
       position: fixed;
       inset: 0;
@@ -276,7 +276,7 @@
       color: var(--gold);
     }
 
-    /* Banner Error Handling (Fitur Global #13) */
+    /* Banner Error Handling */
     #error-banner {
       display: none;
       align-items: center;
@@ -639,7 +639,7 @@
       padding-top: 0.9rem;
       border-top: 1px solid var(--border);
     }
-  
+
     /* ===== PREMIUM VISUAL REFINEMENT ===== */
     body {
       background:
@@ -903,7 +903,6 @@
       }
     }
 
-
     /* ===== WEBSITE LAYOUT: SIDEBAR + TOP HEADER + CONTENT ===== */
     .app-shell {
       width: min(100%, 1600px);
@@ -976,11 +975,10 @@
       .nav-btn .label { font-size: .75rem; }
       .toolbar { justify-content: flex-start; }
     }
-
   </style>
 </head>
 <body>
-  <!-- Loading Screen (Fitur Global #8) -->
+  <!-- Loading Screen -->
   <div id="loading-screen" role="status" aria-live="polite">
     <div class="loader-emblem">U | S</div>
     <h2 style="margin:0; font-size:1.4rem; color:#fbbf24;">Lab Medan Magnet SD</h2>
@@ -995,13 +993,13 @@
   </div>
 
   <div class="app-shell">
-    <!-- Error Handling Banner (Fitur Global #13) -->
+    <!-- Error Handling Banner -->
     <div id="error-banner" role="alert">
       <span id="error-text">Terjadi kendala penyimpanan lokal.</span>
       <button type="button" class="btn-ghost btn-sm" id="btn-dismiss-error">Tutup</button>
     </div>
 
-    <!-- Header & 14 Fitur Global Controls -->
+    <!-- Header & Global Controls -->
     <header class="hero-bar">
       <div>
         <div class="brand-badge">MEDIA PEMBELAJARAN INTERAKTIF • IPAS KELAS VI</div>
@@ -1284,7 +1282,7 @@
         </div>
       </div>
 
-      <!-- Dashboard Guru dengan Kontrol Akses (Fitur Bagian 5) -->
+      <!-- Dashboard Guru dengan Kontrol Akses -->
       <div class="card" style="margin-top:1.1rem;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.65rem;">
           <div>
