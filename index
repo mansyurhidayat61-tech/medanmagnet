@@ -1,0 +1,2448 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Medan Magnet SD — Mansyur Hidayat (Blueprint v2 Premium)</title>
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg-deep: #060d1a;
+      --bg-mid: #0c192e;
+      --surface: rgba(15, 27, 49, 0.92);
+      --surface-elevated: rgba(22, 38, 67, 0.96);
+      --surface-soft: rgba(10, 19, 36, 0.78);
+      --input-bg: rgba(9, 16, 30, 0.88);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.16);
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.14);
+      --north: #ef4444;
+      --south: #3b82f6;
+      --success: #34d399;
+      --danger: #f87171;
+      --border: rgba(148, 163, 184, 0.24);
+      --border-gold: rgba(251, 191, 36, 0.48);
+      --shadow-premium: 0 22px 52px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    [data-theme="light"] {
+      --bg-deep: #e2e8f0;
+      --bg-mid: #f1f5f9;
+      --surface: rgba(255, 255, 255, 0.96);
+      --surface-elevated: #f8fafc;
+      --surface-soft: #eef2f6;
+      --input-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --gold: #b45309;
+      --gold-soft: rgba(245, 158, 11, 0.15);
+      --cyan: #0369a1;
+      --cyan-soft: rgba(14, 165, 233, 0.14);
+      --success: #15803d;
+      --danger: #b91c1c;
+      --border: #cbd5e1;
+      --border-gold: rgba(180, 83, 9, 0.45);
+      --shadow-premium: 0 14px 34px rgba(15, 23, 42, 0.1);
+    }
+
+    :root {
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --tap-min: 48px;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.6;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(34, 211, 238, 0.14), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(251, 191, 36, 0.14), transparent 38%),
+        linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-mid) 55%, var(--bg-deep) 100%);
+    }
+
+    /* Loading Screen (Fitur Global #8) */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #112240 0%, #050b16 100%);
+      color: #f8fafc;
+      text-align: center;
+      padding: 1.5rem;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #loading-screen.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-emblem {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #ef4444 0%, #ef4444 48%, #3b82f6 52%, #3b82f6 100%);
+      border: 3px solid #fbbf24;
+      box-shadow: 0 0 36px rgba(251, 191, 36, 0.35);
+      animation: pulseLogo 1.4s infinite ease-in-out;
+      margin-bottom: 1rem;
+    }
+
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .loader-bar-wrap {
+      width: min(320px, 80vw);
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      margin: 0.75rem 0 1rem 0;
+    }
+
+    .loader-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #22d3ee, #fbbf24);
+      animation: loadSweep 0.9s ease forwards;
+    }
+
+    @keyframes loadSweep {
+      from { width: 15%; }
+      to { width: 100%; }
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      min-height: var(--tap-min);
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.985);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #09111e;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.28);
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, #22d3ee 0%, #0284c7 100%);
+      color: #04101c;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
+    }
+
+    .btn-ghost {
+      background: var(--surface-soft);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    /* Mode Presentasi IFP & Hide Navigation */
+    body.is-presentation .app-shell {
+      max-width: 100%;
+      padding: 0.75rem 1.25rem;
+    }
+
+    body.is-presentation {
+      --font-scale: 1.15;
+    }
+
+    body.is-nav-hidden .nav-6 {
+      display: none;
+    }
+
+    /* Header & Global Toolbar */
+    .hero-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem 1.15rem;
+      margin-bottom: 0.85rem;
+      box-shadow: var(--shadow-premium);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.3rem;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      margin: 0.1rem 0 0 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .status-offline {
+      background: var(--gold-soft);
+      border-color: var(--border-gold);
+      color: var(--gold);
+    }
+
+    /* Banner Error Handling (Fitur Global #13) */
+    #error-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      color: var(--danger);
+      margin-bottom: 0.85rem;
+    }
+
+    /* Navigasi 6 Bagian Utama */
+    .nav-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      min-height: 60px;
+      padding: 0.55rem 0.75rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .nav-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .nav-btn .num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-btn .label {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .nav-btn.is-active {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(34, 211, 238, 0.14));
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35), 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .nav-btn.is-active .num {
+      color: var(--gold);
+    }
+
+    /* View Panels */
+    .view-panel {
+      display: none;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-premium);
+    }
+
+    .view-panel.is-active {
+      display: block;
+      animation: panelFade 0.22s ease;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0.65; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .view-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .view-header h2 {
+      margin: 0 0 0.2rem 0;
+      font-size: 1.32rem;
+      color: var(--gold);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.05rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.05rem;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: var(--text);
+      font-size: 1.05rem;
+    }
+
+    .callout-gold {
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .callout-cyan {
+      background: var(--cyan-soft);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin: 0.45rem 0 0.85rem 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      transition: width 0.3s ease;
+    }
+
+    .concept-map {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+
+    .map-node {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 0.7rem 0.85rem;
+    }
+
+    .map-node strong {
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .tab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .topic-tab.is-active,
+    .exam-tab.is-active {
+      background: linear-gradient(135deg, #22d3ee 0%, #0284c7 100%);
+      color: #04101c;
+      border-color: transparent;
+    }
+
+    .form-group {
+      margin-bottom: 0.85rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      min-height: var(--tap-min);
+      padding: 0.58rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--input-bg);
+      color: var(--text);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25);
+    }
+
+    .glossary-chip {
+      display: inline-block;
+      margin: 0.28rem 0.28rem 0 0;
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      min-height: auto;
+      font-size: 0.85rem;
+    }
+
+    /* Simulasi Animasi */
+    .sim-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      margin-top: 1.1rem;
+    }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      background: #040914;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      box-shadow: inset 0 0 40px rgba(2, 132, 199, 0.16);
+    }
+
+    #sim-canvas {
+      display: block;
+      width: 100%;
+      height: 330px;
+      touch-action: none;
+    }
+
+    .sim-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+
+    .sim-readout {
+      margin-top: 0.8rem;
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 0.75rem 0.95rem;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+    }
+
+    .question-block {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem;
+      margin-bottom: 0.85rem;
+      background: var(--surface-soft);
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: var(--tap-min);
+      padding: 0.38rem 0.6rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .option-item:hover {
+      background: rgba(148, 163, 184, 0.12);
+    }
+
+    .feedback-msg {
+      margin-top: 0.75rem;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+    }
+
+    .feedback-ok {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--success);
+    }
+
+    .feedback-err {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: var(--danger);
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+    }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border);
+      padding: 0.58rem 0.68rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--gold);
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+  
+    /* ===== PREMIUM VISUAL REFINEMENT ===== */
+    body {
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(34, 211, 238, .19), transparent 34%),
+        radial-gradient(ellipse at 88% 4%, rgba(251, 191, 36, .16), transparent 32%),
+        radial-gradient(ellipse at 50% 100%, rgba(59, 130, 246, .10), transparent 42%),
+        linear-gradient(155deg, var(--bg-deep) 0%, var(--bg-mid) 52%, var(--bg-deep) 100%);
+      background-attachment: fixed;
+    }
+
+    .app-shell {
+      max-width: 1320px;
+      padding: clamp(.75rem, 2vw, 1.5rem);
+    }
+
+    .hero-bar {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(1rem, 2.2vw, 1.65rem);
+      border-radius: 22px;
+      background:
+        linear-gradient(115deg, rgba(15, 27, 49, .97), rgba(17, 39, 67, .90) 58%, rgba(24, 38, 65, .94));
+      border: 1px solid rgba(251, 191, 36, .42);
+      box-shadow: 0 24px 60px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.09);
+    }
+
+    .hero-bar::before {
+      content: "";
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      right: -90px;
+      top: -190px;
+      border-radius: 50%;
+      border: 1px solid rgba(34,211,238,.22);
+      box-shadow: 0 0 0 28px rgba(34,211,238,.035), 0 0 0 58px rgba(251,191,36,.025);
+      pointer-events: none;
+    }
+
+    .brand-badge {
+      letter-spacing: .11em;
+      padding: .32rem .8rem;
+      border-radius: 999px;
+      box-shadow: 0 0 22px rgba(251,191,36,.09);
+    }
+
+    .brand-title {
+      font-size: clamp(1.45rem, 3vw, 2.15rem);
+      letter-spacing: -.035em;
+      line-height: 1.15;
+      margin-top: .18rem;
+    }
+
+    .brand-sub {
+      line-height: 1.55;
+    }
+
+    .toolbar {
+      position: relative;
+      z-index: 1;
+      gap: .5rem;
+    }
+
+    .toolbar button {
+      border-radius: 999px;
+      padding-inline: .9rem;
+    }
+
+    .status-pill {
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-6 {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: .65rem;
+      margin: 1rem 0 1.15rem;
+    }
+
+    .nav-btn {
+      position: relative;
+      overflow: hidden;
+      min-height: 82px;
+      padding: .85rem .9rem;
+      border-radius: 15px;
+      background: linear-gradient(150deg, var(--surface), var(--surface-soft));
+      box-shadow: 0 8px 20px rgba(0,0,0,.10);
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 26px rgba(0,0,0,.18);
+    }
+
+    .nav-btn .num {
+      font-size: .68rem;
+      letter-spacing: .12em;
+      margin-bottom: .2rem;
+    }
+
+    .nav-btn .label {
+      font-size: .88rem;
+      line-height: 1.35;
+    }
+
+    .nav-btn.is-active {
+      background: linear-gradient(135deg, rgba(251,191,36,.20), rgba(34,211,238,.13));
+      box-shadow: 0 10px 28px rgba(0,0,0,.22), inset 0 0 0 1px rgba(251,191,36,.18);
+    }
+
+    .view-panel {
+      border-radius: 22px;
+      padding: clamp(1rem, 2.4vw, 1.8rem);
+      box-shadow: 0 24px 58px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.045);
+    }
+
+    .view-header {
+      position: relative;
+      padding: .25rem 0 1rem .9rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.35rem;
+    }
+
+    .view-header::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .35rem;
+      bottom: 1rem;
+      width: 4px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--cyan), var(--gold));
+    }
+
+    .view-header h2 {
+      font-size: clamp(1.25rem, 2.3vw, 1.65rem);
+      letter-spacing: -.025em;
+    }
+
+    .card, .sim-card {
+      border-radius: 17px;
+      box-shadow: 0 10px 28px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.035);
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(34,211,238,.38);
+      box-shadow: 0 15px 34px rgba(0,0,0,.17), inset 0 1px 0 rgba(255,255,255,.04);
+    }
+
+    .card h3, .sim-card h3 {
+      letter-spacing: -.015em;
+    }
+
+    .callout-gold, .callout-cyan {
+      border-radius: 13px;
+      padding: .9rem 1rem;
+    }
+
+    .sim-card {
+      padding: clamp(1rem, 2vw, 1.5rem);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(34,211,238,.08), transparent 35%),
+        var(--surface-elevated);
+    }
+
+    .canvas-wrap {
+      border-radius: 17px;
+      box-shadow: 0 14px 35px rgba(0,0,0,.28), inset 0 0 50px rgba(2,132,199,.18);
+    }
+
+    .sim-readout {
+      border-radius: 13px;
+    }
+
+    .stat-box {
+      border-radius: 14px;
+      padding: 1rem;
+      background: linear-gradient(145deg, var(--surface-soft), var(--surface-elevated));
+    }
+
+    .stat-num {
+      letter-spacing: -.035em;
+    }
+
+    button {
+      border-radius: 12px;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(34,211,238,.7);
+      outline-offset: 2px;
+    }
+
+    .btn-gold, .btn-cyan {
+      font-weight: 750;
+      letter-spacing: .01em;
+      transition: transform .16s ease, filter .16s ease, box-shadow .16s ease;
+    }
+
+    .btn-gold:hover, .btn-cyan:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 12px 26px rgba(245,158,11,.32);
+    }
+
+    .btn-cyan:hover {
+      box-shadow: 0 12px 26px rgba(14,165,233,.30);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      border-radius: 12px;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .question-block {
+      border-radius: 15px;
+      padding: 1.1rem;
+    }
+
+    .option-item {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      transition: background .16s ease, border-color .16s ease;
+    }
+
+    .option-item:hover {
+      border-color: var(--border);
+    }
+
+    .footer-nav {
+      padding: 1rem .2rem .3rem;
+    }
+
+    @media (max-width: 1050px) {
+      .nav-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: .65rem; }
+      .hero-bar { border-radius: 17px; }
+      .toolbar { width: 100%; }
+      .toolbar button { flex: 1 1 auto; }
+      .nav-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+      .nav-btn { min-height: 76px; padding: .7rem; }
+      .view-panel { border-radius: 17px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      #sim-canvas { height: 270px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+
+    /* ===== WEBSITE LAYOUT: SIDEBAR + TOP HEADER + CONTENT ===== */
+    .app-shell {
+      width: min(100%, 1600px);
+      max-width: none;
+      margin: 0 auto;
+      padding: clamp(.65rem, 1.6vw, 1.5rem);
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      align-items: start;
+      gap: 1rem;
+    }
+    .hero-bar { grid-column: 1 / -1; border-radius: 18px; padding: 1rem 1.35rem; }
+    .hero-bar > div:first-child { min-width: 240px; }
+    .toolbar { max-width: 760px; justify-content: flex-end; }
+    .nav-6 {
+      grid-column: 1;
+      grid-row: 2 / span 6;
+      position: sticky;
+      top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+      margin: 0;
+      padding: .8rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow-premium);
+      backdrop-filter: blur(16px);
+    }
+    .nav-6::before {
+      content: "NAVIGASI UTAMA";
+      color: var(--text-muted);
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      padding: .3rem .65rem .55rem;
+    }
+    .nav-btn {
+      width: 100%; min-height: 62px; display: flex; align-items: center;
+      justify-content: flex-start; gap: .8rem; text-align: left;
+      padding: .65rem .75rem; border: 1px solid transparent; border-radius: 12px;
+      background: transparent; box-shadow: none;
+    }
+    .nav-btn:hover { transform: translateX(3px); background: var(--surface-elevated); box-shadow: none; }
+    .nav-icon { flex: 0 0 42px; width: 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 12px; color: var(--cyan); font-size: 1.35rem; font-weight: 800;
+      background: var(--cyan-soft); border: 1px solid var(--border); }
+    .nav-copy { display: flex; flex-direction: column; min-width: 0; gap: .08rem; }
+    .nav-btn .num { margin: 0; font-size: .59rem; letter-spacing: .13em; color: var(--text-muted); }
+    .nav-btn .label { font-size: .83rem; line-height: 1.25; color: var(--text); }
+    .nav-btn.is-active { background: linear-gradient(110deg, rgba(34,211,238,.14), rgba(251,191,36,.12));
+      border-color: var(--border-gold); box-shadow: inset 3px 0 0 var(--gold); }
+    .nav-btn.is-active .nav-icon { color: #071421; background: linear-gradient(135deg, var(--gold), var(--cyan)); border-color: transparent; }
+    .view-panel { grid-column: 2; width: 100%; min-width: 0; margin: 0; border-radius: 18px; }
+    body.is-nav-hidden .view-panel { grid-column: 1 / -1; }
+    body.is-presentation .app-shell { grid-template-columns: 220px minmax(0,1fr); }
+    @media (max-width: 900px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .hero-bar, .nav-6, .view-panel { grid-column: 1; }
+      .nav-6 { grid-row: auto; position: static; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .nav-6::before { grid-column: 1 / -1; }
+      .nav-btn { min-height: 70px; }
+    }
+    @media (max-width: 560px) {
+      .nav-6 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .nav-btn { padding: .55rem; gap: .5rem; }
+      .nav-icon { flex-basis: 36px; width: 36px; height: 36px; }
+      .nav-btn .label { font-size: .75rem; }
+      .toolbar { justify-content: flex-start; }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Loading Screen (Fitur Global #8) -->
+  <div id="loading-screen" role="status" aria-live="polite">
+    <div class="loader-emblem">U | S</div>
+    <h2 style="margin:0; font-size:1.4rem; color:#fbbf24;">Lab Medan Magnet SD</h2>
+    <p style="margin:0.35rem 0 0 0; color:#cbd5e1; max-width:440px;">
+      Media Pembelajaran Interaktif IPAS Kelas VI (Fase C)<br />
+      Pengembang: <strong>Mansyur Hidayat</strong> • Kabupaten Raja Ampat
+    </p>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar-fill"></div>
+    </div>
+    <button type="button" class="btn-gold btn-sm" id="btn-skip-loader">Masuk ke Aplikasi Sekarang</button>
+  </div>
+
+  <div class="app-shell">
+    <!-- Error Handling Banner (Fitur Global #13) -->
+    <div id="error-banner" role="alert">
+      <span id="error-text">Terjadi kendala penyimpanan lokal.</span>
+      <button type="button" class="btn-ghost btn-sm" id="btn-dismiss-error">Tutup</button>
+    </div>
+
+    <!-- Header & 14 Fitur Global Controls -->
+    <header class="hero-bar">
+      <div>
+        <div class="brand-badge">MEDIA PEMBELAJARAN INTERAKTIF • IPAS KELAS VI</div>
+        <h1 class="brand-title" id="app-title">Lab Medan Magnet SD</h1>
+        <p class="brand-sub" id="app-meta">SD/MI Kelas VI (Fase C) • IPAS • Mansyur Hidayat • v3.0.0</p>
+      </div>
+      <div class="toolbar">
+        <span class="status-pill" id="net-status">Online / Offline Siap</span>
+        <span class="status-pill" id="save-status">Tersimpan Lokal</span>
+        <button type="button" class="btn-ghost btn-sm" id="btn-theme" title="Ubah Tema Gelap/Terang">Tema: Gelap</button>
+        <button type="button" class="btn-ghost btn-sm" id="btn-font" title="Perbesar Ukuran Huruf">A+ Huruf</button>
+        <button type="button" class="btn-ghost btn-sm" id="btn-audio" aria-pressed="true">Audio: Aktif</button>
+        <button type="button" class="btn-ghost btn-sm" id="btn-hide-nav" title="Sembunyikan/Tampilkan Menu Utama">Sembunyikan Menu</button>
+        <button type="button" class="btn-ghost btn-sm" id="btn-present" title="Mode Presentasi IFP/Proyektor">Mode IFP</button>
+        <button type="button" class="btn-cyan btn-sm" id="btn-fullscreen" title="Layar Penuh">Layar Penuh</button>
+      </div>
+    </header>
+
+    <!-- Navigasi 6 Bagian Utama -->
+    <nav class="nav-6" aria-label="Enam Bagian Navigasi Utama">
+      <button type="button" class="nav-btn is-active" data-view="home">
+        <span class="nav-icon" aria-hidden="true">⌂</span>
+        <span class="nav-copy"><span class="num">MENU 01</span><span class="label">Beranda &amp; Identitas</span></span>
+      </button>
+      <button type="button" class="nav-btn" data-view="guide">
+        <span class="nav-icon" aria-hidden="true">▤</span>
+        <span class="nav-copy"><span class="num">MENU 02</span><span class="label">Kurikulum &amp; Panduan</span></span>
+      </button>
+      <button type="button" class="nav-btn" data-view="explore">
+        <span class="nav-icon" aria-hidden="true">🧲</span>
+        <span class="nav-copy"><span class="num">MENU 03</span><span class="label">Materi &amp; Simulasi</span></span>
+      </button>
+      <button type="button" class="nav-btn" data-view="eval">
+        <span class="nav-icon" aria-hidden="true">✎</span>
+        <span class="nav-copy"><span class="num">MENU 04</span><span class="label">LKPD &amp; Aktivitas</span></span>
+      </button>
+      <button type="button" class="nav-btn" data-view="report">
+        <span class="nav-icon" aria-hidden="true">▥</span>
+        <span class="nav-copy"><span class="num">MENU 05</span><span class="label">Evaluasi, Rekap &amp; Refleksi</span></span>
+      </button>
+      <button type="button" class="nav-btn" data-view="about">
+        <span class="nav-icon" aria-hidden="true">ⓘ</span>
+        <span class="nav-copy"><span class="num">MENU 06</span><span class="label">Tentang &amp; Referensi</span></span>
+      </button>
+    </nav>
+
+    <!-- BAGIAN 1: BERANDA & IDENTITAS -->
+    <section id="view-home" class="view-panel is-active">
+      <div class="view-header">
+        <h2>1. Beranda &amp; Identitas Aplikasi</h2>
+        <p class="brand-sub">Pengenalan media, profil pengembang, sasaran pengguna, dan penyimpanan progres sesi.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Profil &amp; Pengenalan Media</h3>
+          <p id="home-intro"></p>
+          <div class="callout-gold">
+            <strong>Sasaran Pengguna:</strong> <span id="home-target"></span><br />
+            <strong>Tujuan Penggunaan:</strong> <span id="home-goal"></span><br />
+            <strong>Pengembang:</strong> <span id="home-author"></span>
+          </div>
+          <p style="margin:0.85rem 0 0.2rem 0;">
+            <strong>Ringkasan Progres Belajar:</strong> <span id="home-progress">0%</span> (<span id="home-session-resume">Sesi Baru</span>)
+          </p>
+          <div class="progress-track">
+            <div class="progress-fill" id="home-progress-bar"></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <button type="button" class="btn-gold" id="btn-start">Mulai Belajar →</button>
+            <button type="button" class="btn-ghost" id="btn-quick-guide">Bantuan &amp; Panduan</button>
+          </div>
+        </div>
+        <form id="identity-form" class="card">
+          <h3>Identitas Peserta Didik &amp; Penyimpanan Progres</h3>
+          <div class="form-group">
+            <label for="inp-name">Nama Peserta Didik / Kode Responden</label>
+            <input type="text" id="inp-name" placeholder="Contoh: Rina / Siswa-01" required />
+          </div>
+          <div class="form-group">
+            <label for="inp-class">Kelas / Satuan Pendidikan</label>
+            <input type="text" id="inp-class" placeholder="Contoh: Kelas VI SD Negeri 29 Perum 100" required />
+          </div>
+          <div class="form-group">
+            <label for="sel-mode">Tahap Kegiatan Awal</label>
+            <select id="sel-mode">
+              <option value="Pretest">1. Pretest / Diagnostik Awal</option>
+              <option value="Latihan">2. Latihan &amp; Eksplorasi Materi</option>
+              <option value="Posttest">3. Posttest / Evaluasi Akhir</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-cyan">Simpan &amp; Lanjutkan Progres</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- BAGIAN 2: KURIKULUM & PANDUAN -->
+    <section id="view-guide" class="view-panel">
+      <div class="view-header">
+        <h2>2. Kurikulum &amp; Panduan Penggunaan</h2>
+        <p class="brand-sub">CP, TP, ATP, peta materi, prasyarat pembelajaran, dan petunjuk teknis simulasi.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>CP, TP, ATP &amp; Prasyarat</h3>
+          <p><strong>Capaian Pembelajaran (CP):</strong> <span id="guide-cp"></span></p>
+          <p><strong>Tujuan Pembelajaran (TP) &amp; Alur (ATP):</strong></p>
+          <ul id="guide-tp"></ul>
+          <div class="callout-cyan">
+            <strong>Prasyarat Pembelajaran:</strong> <span id="guide-prereq"></span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Alur Pembelajaran &amp; Petunjuk Simulasi</h3>
+          <ol id="guide-flow"></ol>
+          <div class="callout-gold">
+            <strong>Petunjuk Simulasi &amp; Perangkat:</strong> <span id="guide-tech"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1.05rem;">
+        <h3>Peta Materi Medan Magnet</h3>
+        <div class="concept-map" id="concept-map-grid"></div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 3: MATERI & SIMULASI -->
+    <section id="view-explore" class="view-panel">
+      <div class="view-header">
+        <h2>3. Materi Inti &amp; Simulasi Interaktif</h2>
+        <p class="brand-sub">Materi terstruktur, ilustrasi animasi, simulasi variabel magnet &amp; kompas, eksplorasi, rangkuman, dan glosarium.</p>
+      </div>
+
+      <div class="card">
+        <div class="tab-strip" id="topic-tabs"></div>
+        <h3 id="topic-title"></h3>
+        <p id="topic-desc"></p>
+        <ul id="topic-points"></ul>
+
+        <div class="callout-gold">
+          <strong>Rangkuman Submateri:</strong> <span id="topic-summary"></span>
+        </div>
+
+        <div style="margin-top:0.9rem;">
+          <strong>Glosarium (klik istilah untuk melihat arti):</strong><br />
+          <div id="glossary-chips"></div>
+        </div>
+        <div id="glossary-box" class="feedback-msg feedback-ok" style="display:none;"></div>
+        <p class="brand-sub" style="margin-top:0.75rem;" id="topic-source"></p>
+      </div>
+
+      <div class="sim-card">
+        <h3>Simulasi Interaktif: Medan Magnet, Garis Gaya &amp; Kompas</h3>
+        <div class="callout-cyan" style="margin-top:0; margin-bottom:0.9rem;">
+          <strong>Instruksi &amp; Tujuan Simulasi:</strong> Ubah orientasi kutub magnet kanan dan atur jarak (1–10 cm) untuk mengamati arah partikel garis gaya (U → S) serta perputaran jarum kompas.<br />
+          <strong>Tantangan Eksplorasi:</strong> Cobalah atur posisi <em>tolak-menolak kuat</em> (jarak 2 cm) lalu ubah ke <em>tarik-menarik lemah</em> (jarak 9 cm). Pertanyaan pemantik: <em>Mengapa jarum kompas berbalik arah saat kutub magnet kanan dibalik?</em>
+        </div>
+
+        <div class="sim-controls">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="sel-magnet-b-orient">Orientasi Kutub Magnet Kanan</label>
+            <select id="sel-magnet-b-orient">
+              <option value="U-S">Utara (U) di Kiri, Selatan (S) di Kanan</option>
+              <option value="S-U">Selatan (S) di Kiri, Utara (U) di Kanan</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="rng-distance">Jarak Antarmagnet: <span id="lbl-distance">4</span> cm</label>
+            <input type="range" id="rng-distance" min="1" max="10" value="4" style="width:100%;" />
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="sim-canvas" width="1040" height="330"></canvas>
+        </div>
+
+        <div class="sim-actions">
+          <button type="button" class="btn-gold" id="btn-test-force">Uji Gaya Dorong / Tarik</button>
+          <button type="button" class="btn-ghost" id="btn-toggle-anim">Jeda Animasi</button>
+          <button type="button" class="btn-cyan" id="btn-mark-explore">Tandai Materi &amp; Simulasi Selesai</button>
+        </div>
+
+        <div class="sim-readout" id="sim-readout"></div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 4: LKPD & AKTIVITAS -->
+    <section id="view-eval" class="view-panel">
+      <div class="view-header">
+        <h2>4. LKPD &amp; Aktivitas Eksplorasi</h2>
+        <p class="brand-sub">Lembar kerja terpandu, pertanyaan pemantik, pengamatan simulasi, dan kesimpulan peserta didik.</p>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <h3>Identitas &amp; Tujuan LKPD</h3>
+        <p><strong>Judul Kegiatan:</strong> Eksplorasi Medan Magnet, Garis Gaya, dan Interaksi Kutub</p>
+        <p><strong>Peserta / Kelas:</strong> <span id="lkpd-identity">Belum diisi di Beranda</span></p>
+        <p><strong>Tujuan Aktivitas:</strong> Melatih keterampilan mengamati variabel jarak dan orientasi kutub melalui simulasi untuk menarik kesimpulan ilmiah.</p>
+        <div class="callout-cyan" style="margin-bottom:0.75rem;">
+          <strong>Pertanyaan Pemantik:</strong> Jika dua magnet berjarak 9 cm didekatkan hingga 2 cm, bagaimana perubahan kepadatan garis gaya dan kekuatan tarikan/tolakannya?
+        </div>
+        <p><strong>Langkah Kerja:</strong></p>
+        <ol id="lkpd-steps"></ol>
+      </div>
+
+      <form id="lkpd-form" class="card">
+        <h3>Ruang Jawaban &amp; Hasil Aktivitas</h3>
+        <div class="form-group">
+          <label for="lkpd-q1">1. Hasil Pengamatan Jarak (bandingkan jarak 2 cm dan 9 cm pada simulasi):</label>
+          <textarea id="lkpd-q1" rows="2" placeholder="Tuliskan hasil pengamatanmu..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="lkpd-q2">2. Hasil Pengamatan Kutub (bandingkan kutub S bertemu U vs. S bertemu S):</label>
+          <textarea id="lkpd-q2" rows="2" placeholder="Tuliskan perbedaan reaksi kedua kutub..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="lkpd-q3">3. Kesimpulan &amp; Pemecahan Masalah (mengapa kompas selalu menunjuk arah utara-selatan?):</label>
+          <textarea id="lkpd-q3" rows="2" placeholder="Tuliskan kesimpulan dan jawabanmu..." required></textarea>
+        </div>
+        <button type="submit" class="btn-gold">Simpan Hasil LKPD</button>
+        <div id="lkpd-feedback" class="feedback-msg feedback-ok" style="display:none;"></div>
+      </form>
+    </section>
+
+    <!-- BAGIAN 5: EVALUASI, REKAP & REFLEKSI -->
+    <section id="view-report" class="view-panel">
+      <div class="view-header">
+        <h2>5. Evaluasi, Rekap Hasil &amp; Refleksi</h2>
+        <p class="brand-sub">Bank soal Pretest, Kuis Formatif, dan Posttest, pembahasan otomatis, dashboard guru, refleksi, serta privasi data.</p>
+      </div>
+
+      <div class="card" style="margin-bottom:1.1rem;">
+        <h3>Pilih Paket Asesmen (Bank Soal Sesuai Kisi-Kisi TP)</h3>
+        <div class="tab-strip" id="exam-tabs">
+          <button type="button" class="btn-ghost exam-tab is-active" data-exam="Pretest">1. Pretest (Diagnostik Awal)</button>
+          <button type="button" class="btn-ghost exam-tab" data-exam="Kuis">2. Kuis Formatif</button>
+          <button type="button" class="btn-ghost exam-tab" data-exam="Posttest">3. Posttest (Evaluasi Akhir)</button>
+        </div>
+        <p class="brand-sub" id="exam-rule-info" style="margin-bottom:0.85rem;"></p>
+        <form id="quiz-form">
+          <div id="quiz-list"></div>
+          <button type="submit" class="btn-gold">Kirim Jawaban &amp; Lihat Pembahasan</button>
+        </form>
+        <div id="quiz-feedback" class="feedback-msg" style="display:none;"></div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:1.1rem;">
+        <div class="stat-box">
+          <div class="brand-sub">Nilai Paket Aktif</div>
+          <div class="stat-num" id="rep-score">0 / 100</div>
+          <div class="brand-sub" id="rep-correct-count">0 dari 4 soal benar</div>
+        </div>
+        <div class="stat-box">
+          <div class="brand-sub">Durasi &amp; Percobaan</div>
+          <div class="stat-num" id="rep-duration">0 detik</div>
+          <div class="brand-sub">Total percobaan: <span id="rep-attempts">0</span> kali</div>
+        </div>
+        <div class="stat-box">
+          <div class="brand-sub">Ringkasan Ketuntasan Kelas</div>
+          <div class="stat-num" id="rep-class-avg">Rata-rata: 0</div>
+          <div class="brand-sub" id="rep-class-count">0 catatan tersimpan</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Analisis Indikator TP &amp; Privasi Data</h3>
+          <ul id="tp-mastery-list"></ul>
+          <div class="callout-cyan">
+            <strong>Privasi Data:</strong> Data identitas peserta, hasil LKPD, nilai Pretest/Kuis/Posttest, dan refleksi hanya disimpan secara lokal di peramban perangkat ini (`localStorage`). Pengguna atau guru dapat mengekspor CSV maupun menghapus riwayat kapan saja.
+          </div>
+        </div>
+        <div class="card">
+          <h3>Refleksi Peserta Didik</h3>
+          <div class="form-group">
+            <label for="txt-reflection">Tuliskan: (1) Hal yang sudah dipahami, (2) Kesulitan yang dialami, (3) Aktivitas yang paling membantu:</label>
+            <textarea id="txt-reflection" rows="4" placeholder="Contoh: Saya sudah paham arah garis gaya magnet U ke S. Simulasi animasi dan kompas paling membantu saya belajar."></textarea>
+          </div>
+          <button type="button" class="btn-cyan" id="btn-save-reflection">Simpan Refleksi</button>
+        </div>
+      </div>
+
+      <!-- Dashboard Guru dengan Kontrol Akses (Fitur Bagian 5) -->
+      <div class="card" style="margin-top:1.1rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.65rem;">
+          <div>
+            <h3 style="margin:0;">Dashboard Guru &amp; Rekap Hasil Belajar</h3>
+            <p class="brand-sub" style="margin:0;">Kelola rekap nilai Pretest, Kuis Formatif, dan Posttest seluruh peserta pada perangkat ini.</p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn-ghost btn-sm" id="btn-toggle-teacher">Buka / Kunci Panel Guru</button>
+            <button type="button" class="btn-gold btn-sm" id="btn-export-csv">Unduh Rekap CSV</button>
+          </div>
+        </div>
+
+        <div id="teacher-dashboard-body" style="display:none; margin-top:0.85rem;">
+          <div style="display:flex; gap:0.55rem; flex-wrap:wrap; margin-bottom:0.5rem;">
+            <button type="button" class="btn-ghost btn-sm" id="btn-clear-history">Hapus Seluruh Riwayat Lokal</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Waktu</th>
+                  <th>Nama</th>
+                  <th>Kelas</th>
+                  <th>Paket</th>
+                  <th>Nilai</th>
+                  <th>Durasi (d)</th>
+                  <th>LKPD</th>
+                  <th>Refleksi</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 6: TENTANG & REFERENSI -->
+    <section id="view-about" class="view-panel">
+      <div class="view-header">
+        <h2>6. Tentang Aplikasi &amp; Referensi</h2>
+        <p class="brand-sub">Profil lengkap aplikasi, pengembang, informasi versi, daftar pustaka, sumber media, kredit aset, dan lisensi.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Tentang Aplikasi &amp; Profil Pengembang</h3>
+          <p id="about-profile"></p>
+          <p id="about-dev"></p>
+          <div class="callout-gold">
+            <strong>Lisensi &amp; Hak Cipta:</strong> <span id="about-license"></span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Daftar Pustaka, Sumber Media &amp; Versi</h3>
+          <p><strong>Daftar Pustaka:</strong></p>
+          <ul id="about-refs"></ul>
+          <p><strong>Sumber Media &amp; Kredit Aset:</strong> <span id="about-credits"></span></p>
+          <p><strong>Informasi Versi &amp; Catatan Perubahan:</strong> <span id="about-version"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigasi Bawah Konsisten -->
+    <div class="footer-nav">
+      <button type="button" class="btn-ghost" id="btn-prev">← Sebelumnya</button>
+      <span class="brand-sub" id="footer-pos">Bagian 1 dari 6 • Beranda &amp; Identitas</span>
+      <button type="button" class="btn-ghost" id="btn-next">Berikutnya →</button>
+    </div>
+  </div>
+
+  <script>
+    const MEDIA_DATA = {
+      meta: {
+        title: "Lab Medan Magnet SD",
+        level: "SD / MI Kelas VI (Fase C)",
+        subject: "IPAS — Gaya & Magnet",
+        version: "v3.0.0-blueprint-v2"
+      },
+      home: {
+        intro: "Lab Medan Magnet SD adalah media pembelajaran interaktif 6 bagian yang memadukan uraian konsep IPAS, peta materi, simulasi animasi medan magnet dan kompas secara real-time, LKPD terpandu, serta asesmen berumpan balik otomatis untuk membantu peserta didik memahami sifat-sifat medan magnet secara aktif.",
+        target: "Peserta didik SD/MI Kelas VI (Fase C) dan guru kelas pada mata pelajaran IPAS.",
+        goal: "Membantu peserta didik mengamati pola medan magnet, membedakan interaksi kutub senama dan berbeda nama, menganalisis pengaruh jarak, serta mengukur ketercapaian tujuan pembelajaran secara mandiri.",
+        author: "Mansyur Hidayat • SD Negeri 29 Perum 100, Kabupaten Raja Ampat, Provinsi Papua Barat Daya (2026)"
+      },
+      guide: {
+        cp: "Peserta didik mendemonstrasikan bagaimana gaya magnet bekerja di sekitar magnet (medan magnet) dan memanfaatkannya dalam kehidupan sehari-hari.",
+        tp: [
+          "TP-1: Menjelaskan pengertian medan magnet, arah garis gaya magnet (dari kutub Utara [U] ke kutub Selatan [S] di luar magnet), serta pemanfaatannya dalam kehidupan sehari-hari.",
+          "TP-2: Membedakan interaksi tarik-menarik (kutub berbeda nama) dan tolak-menolak (kutub senama) antarkutub magnet.",
+          "TP-3: Menganalisis pengaruh jarak terhadap kuat lemahnya pengaruh medan magnet."
+        ],
+        prereq: "Peserta didik telah mengenal benda magnetis dan nonmagnetis serta mengetahui bahwa setiap magnet memiliki dua kutub, yaitu kutub Utara (U) dan kutub Selatan (S).",
+        flow: [
+          "Mulai dari Bagian 1 untuk mengisi identitas dan memantau ringkasan progres.",
+          "Pahami CP, TP, ATP, dan peta materi pada Bagian 2.",
+          "Kerjakan Pretest pada Bagian 5 bila diminta guru untuk mengukur kemampuan awal.",
+          "Pelajari materi inti, glosarium, dan jalankan simulasi animasi pada Bagian 3.",
+          "Lengkapi pengamatan dan kesimpulan LKPD pada Bagian 4.",
+          "Selesaikan Kuis Formatif / Posttest, tulis refleksi, dan tinjau rekap pada Bagian 5."
+        ],
+        tech: "Gunakan pengatur orientasi kutub dan geser jarak (1–10 cm) pada simulasi Bagian 3, lalu tekan 'Uji Gaya Dorong / Tarik'. Aplikasi mendukung layar sentuh IFP/PID, mode layar penuh, tema gelap/terang, serta bekerja penuh secara offline.",
+        conceptMap: [
+          { node: "1. Medan Magnet", desc: "Wilayah di sekitar magnet yang masih dipengaruhi gaya magnet." },
+          { node: "2. Garis Gaya & Kompas", desc: "Arah medan dari Utara (U) ke Selatan (S) di luar magnet." },
+          { node: "3. Interaksi Kutub", desc: "Kutub berbeda tarik-menarik; kutub senama tolak-menolak." },
+          { node: "4. Penerapan Nyata", desc: "Kompas penunjuk arah dan alat magnetik sehari-hari." }
+        ]
+      },
+      topics: [
+        {
+          id: "medan",
+          tab: "1. Konsep Medan Magnet",
+          title: "Daerah di Sekitar Magnet yang Masih Memiliki Pengaruh Gaya",
+          desc: "Medan magnet adalah ruang di sekitar magnet yang masih dipengaruhi oleh gaya magnet. Walaupun tidak tampak oleh mata telanjang, pola medan magnet dapat diamati melalui serbuk besi atau jarum kompas.",
+          points: [
+            "Kekuatan medan magnet paling besar berada di sekitar kutub Utara (U) dan kutub Selatan (S).",
+            "Semakin jauh posisi suatu titik dari kutub magnet, pengaruh medan magnet semakin melemah."
+          ],
+          summary: "Medan magnet adalah daerah pengaruh gaya magnet di sekitar magnet yang paling kuat di dekat kutub dan melemah saat jaraknya makin jauh."
+        },
+        {
+          id: "garis-gaya",
+          tab: "2. Garis Gaya & Kompas",
+          title: "Arah Garis Gaya dari Kutub Utara (U) ke Kutub Selatan (S)",
+          desc: "Garis gaya magnet menggambarkan arah dan kerapatan medan magnet. Pada simulasi animasi di bawah, partikel kuning bergerak mengikuti arah garis gaya magnet.",
+          points: [
+            "Di bagian luar magnet, garis gaya keluar dari kutub Utara (U) menuju kutub Selatan (S).",
+            "Jarum kompas kecil di sekitar magnet berputar menyesuaikan arah medan magnet di titik tersebut."
+          ],
+          summary: "Garis gaya magnet di luar magnet selalu berarah dari kutub Utara (U) ke kutub Selatan (S) dan mengarahkan jarum kompas."
+        },
+        {
+          id: "kutub",
+          tab: "3. Interaksi Antarkutub",
+          title: "Tarik-Menarik vs. Tolak-Menolak",
+          desc: "Dua magnet yang saling berdekatan akan saling menarik atau menolak bergantung pada jenis kutub yang berhadapan.",
+          points: [
+            "Kutub berbeda nama (U bertemu S atau S bertemu U) saling tarik-menarik.",
+            "Kutub senama (U bertemu U atau S bertemu S) saling tolak-menolak."
+          ],
+          summary: "Kutub magnet berbeda nama saling tarik-menarik, sedangkan kutub magnet senama saling tolak-menolak."
+        },
+        {
+          id: "manfaat",
+          tab: "4. Manfaat Sehari-Hari",
+          title: "Pemanfaatan Medan Magnet dalam Kehidupan",
+          desc: "Sifat magnet dan medan magnet dimanfaatkan pada berbagai peralatan navigasi dan kebutuhan sehari-hari.",
+          points: [
+            "Kompas memanfaatkan medan magnet Bumi untuk membantu menentukan arah utara dan selatan.",
+            "Magnet dipakai pada penutup pintu kulkas, pengait tas, bel listrik, dan pengeras suara."
+          ],
+          summary: "Medan magnet dimanfaatkan secara luas pada kompas penunjuk arah serta beragam alat rumah tangga dan teknologi."
+        }
+      ],
+      glossary: [
+        { term: "Medan Magnet", desc: "Daerah di sekitar magnet yang masih merasakan tarikan atau dorongan gaya magnet." },
+        { term: "Garis Gaya Magnet", desc: "Garis khayal berarah dari kutub Utara (U) ke kutub Selatan (S) di luar magnet untuk menggambarkan pola medan." },
+        { term: "Kutub Senama", desc: "Dua kutub magnet yang sejenis (U dengan U, atau S dengan S) yang saling tolak-menolak." },
+        { term: "Kompas", desc: "Alat penunjuk arah dengan jarum magnetik yang bereaksi mengikuti arah medan magnet." }
+      ],
+      sourceNote: "Referensi materi: Capaian Pembelajaran IPAS Fase C & Buku Siswa IPAS Kelas VI SD (Kemendikbudristek).",
+      lkpdSteps: [
+        "Buka Bagian 3 (Materi & Simulasi), atur jarak magnet ke 2 cm lalu ke 9 cm, dan amati perubahan kerapatan garis gaya.",
+        "Ubah orientasi magnet kanan menjadi U-S (kutub S bertemu U) dan S-U (kutub S bertemu S), lalu tekan 'Uji Gaya Dorong / Tarik'.",
+        "Isi ketiga kolom pengamatan dan kesimpulan LKPD di bawah ini, lalu klik Simpan Hasil LKPD."
+      ],
+      examBank: {
+        Pretest: [
+          {
+            id: "pre1",
+            tp: "TP-1",
+            question: "[Pretest] Daerah di sekitar magnet yang masih dipengaruhi oleh gaya magnet disebut ....",
+            options: ["Medan magnet", "Kutub magnet", "Benda nonmagnetis"],
+            answer: 0,
+            explanation: "Medan magnet adalah ruang atau daerah di sekitar magnet yang masih merasakan pengaruh gaya magnet."
+          },
+          {
+            id: "pre2",
+            tp: "TP-1",
+            question: "[Pretest] Di bagian luar magnet batang, garis gaya magnet digambarkan mengarah dari ....",
+            options: ["Kutub Utara (U) ke kutub Selatan (S)", "Kutub Selatan (S) ke kutub Utara (U)", "Bagian tengah ke ujung magnet"],
+            answer: 0,
+            explanation: "Garis gaya magnet di luar magnet selalu keluar dari kutub Utara (U) menuju kutub Selatan (S)."
+          },
+          {
+            id: "pre3",
+            tp: "TP-2",
+            question: "[Pretest] Jika kutub Utara (U) didekatkan dengan kutub Utara (U) magnet lain, yang terjadi adalah ....",
+            options: ["Saling tarik-menarik", "Saling tolak-menolak", "Tidak terjadi reaksi"],
+            answer: 1,
+            explanation: "Kutub senama (U bertemu U) akan saling tolak-menolak."
+          },
+          {
+            id: "pre4",
+            tp: "TP-3",
+            question: "[Pretest] Pengaruh gaya magnet terhadap paku besi akan terasa paling kuat apabila paku diletakkan ....",
+            options: ["Sangat dekat dengan kutub magnet", "Sangat jauh dari magnet", "Di luar jangkauan medan magnet"],
+            answer: 0,
+            explanation: "Semakin dekat jarak benda dengan kutub magnet, semakin kuat pengaruh medan magnetnya."
+          }
+        ],
+        Kuis: [
+          {
+            id: "kuis1",
+            tp: "TP-1",
+            question: "[Kuis Formatif] Mengapa jarum kompas di sekitar magnet batang dapat berputar berubah arah saat magnet digeser?",
+            options: [
+              "Karena jarum kompas mengikuti arah garis gaya medan magnet",
+              "Karena kompas terbuat dari plastik ringan",
+              "Karena suhu ruangan berubah"
+            ],
+            answer: 0,
+            explanation: "Jarum kompas bersifat magnetik sehingga selalu sejajar dengan arah garis gaya medan magnet di sekitarnya."
+          },
+          {
+            id: "kuis2",
+            tp: "TP-2",
+            question: "[Kuis Formatif] Pasangan kutub magnet manakah yang menghasilkan interaksi tarik-menarik?",
+            options: ["Kutub Selatan (S) dan kutub Utara (U)", "Kutub Selatan (S) dan kutub Selatan (S)", "Kutub Utara (U) dan kutub Utara (U)"],
+            answer: 0,
+            explanation: "Kutub yang berbeda nama (S dan U) saling tarik-menarik."
+          },
+          {
+            id: "kuis3",
+            tp: "TP-3",
+            question: "[Kuis Formatif] Pada simulasi, saat jarak antarmagnet diubah dari 2 cm menjadi 9 cm, kerapatan garis gaya tampak ....",
+            options: ["Semakin berkurang dan kekuatan medan melemah", "Semakin rapat dan kekuatan medan meningkat", "Tetap sama persis"],
+            answer: 0,
+            explanation: "Pertambahan jarak menyebabkan medan magnet melemah dan garis gaya di antara kedua magnet berkurang."
+          },
+          {
+            id: "kuis4",
+            tp: "TP-1",
+            question: "[Kuis Formatif] Benda sehari-hari yang memanfaatkan medan magnet Bumi sebagai penunjuk arah adalah ....",
+            options: ["Kompas", "Termometer", "Kaca pembesar"],
+            answer: 0,
+            explanation: "Kompas memanfaatkan medan magnet Bumi untuk menunjukkan arah utara dan selatan."
+          }
+        ],
+        Posttest: [
+          {
+            id: "post1",
+            tp: "TP-1",
+            question: "[Posttest] Pernyataan yang tepat mengenai garis gaya magnet di bagian luar magnet adalah ....",
+            options: [
+              "Keluar dari kutub Utara (U), masuk ke kutub Selatan (S), dan lebih rapat di dekat kutub",
+              "Keluar dari kutub Selatan (S) dan berhenti di udara",
+              "Hanya muncul jika magnet dipanaskan"
+            ],
+            answer: 0,
+            explanation: "Garis gaya magnet di luar magnet berarah dari kutub U ke kutub S dengan kerapatan tertinggi di sekitar kutub."
+          },
+          {
+            id: "post2",
+            tp: "TP-2",
+            question: "[Posttest] Siswa mendekatkan dua magnet sehingga saling mendorong menjauh. Kesimpulan yang benar adalah ....",
+            options: [
+              "Kedua kutub yang berhadapan adalah kutub senama",
+              "Kedua kutub yang berhadapan berbeda nama",
+              "Salah satu benda bukan magnet"
+            ],
+            answer: 0,
+            explanation: "Gaya dorong menjauh (tolak-menolak) terjadi karena dua kutub senama saling berhadapan."
+          },
+          {
+            id: "post3",
+            tp: "TP-3",
+            question: "[Posttest] Sebuah klip kertas ditarik magnet kuat pada jarak 2 cm, tetapi tidak tertarik pada jarak 10 cm karena ....",
+            options: [
+              "Kuat medan magnet melemah seiring bertambahnya jarak",
+              "Klip kertas berubah menjadi isolator",
+              "Kutub magnet hilang pada jarak 10 cm"
+            ],
+            answer: 0,
+            explanation: "Semakin jauh jarak dari magnet, kekuatan medan magnet menurun hingga tidak cukup kuat menarik klip."
+          },
+          {
+            id: "post4",
+            tp: "TP-1",
+            question: "[Posttest] Pemanfaatan sifat tarik-menarik magnet pada peralatan rumah tangga contohnya adalah ....",
+            options: [
+              "Karet bermagnet pada pintu lemari es agar menutup rapat",
+              "Gagang panci berbahan kayu",
+              "Lensa kacamata bening"
+            ],
+            answer: 0,
+            explanation: "Pintu lemari es menggunakan strip magnetik agar menempel rapat pada rangka logam kulkas."
+          }
+        ]
+      },
+      about: {
+        profile: "Lab Medan Magnet SD adalah aplikasi media pembelajaran interaktif 6 bagian yang dirancang sesuai Blueprint Pengembangan Media Pembelajaran Interaktif R&D untuk mata pelajaran IPAS Kelas VI SD (Fase C).",
+        dev: "Pengembang: Mansyur Hidayat • Pendidik SD Kelas VI & Pengembang Media Pembelajaran, SD Negeri 29 Perum 100, Kabupaten Raja Ampat, Provinsi Papua Barat Daya.",
+        license: "© 2026 Mansyur Hidayat. Hak cipta dilindungi. Bebas digunakan untuk kegiatan pembelajaran di sekolah dan uji coba penelitian pendidikan dengan tetap mencantumkan atribusi pengembang.",
+        refs: [
+          "Kemendikbudristek. Capaian Pembelajaran Mata Pelajaran IPAS (Fase C — Kelas V & VI SD/MI).",
+          "Buku Panduan Guru & Siswa Ilmu Pengetahuan Alam dan Sosial (IPAS) Kelas VI SD.",
+          "Branch, R. M. (2009). Instructional Design: The ADDIE Approach.",
+          "Blueprint Lengkap Aplikasi Media Pembelajaran Interaktif R&D v2 (2026)."
+        ],
+        credits: "Seluruh grafis simulasi medan magnet, animasi partikel garis gaya, jarum kompas, ikon pembuka, dan efek audio interaktif dibuat secara mandiri menggunakan HTML5 Canvas API dan Web Audio API tanpa aset eksternal.",
+        changelog: "v3.0.0-blueprint-v2 (2026): Integrasi penuh 6 bagian utama, 14 fitur global (Loading Screen, Full Screen, Hide Navigation, Presentation Mode IFP, Dark/Light Theme, Audio Control, Progress Tracking, Save Progress, Accessibility, Error Handling, Offline/Online Status), Bank Soal Pretest/Kuis/Posttest, serta Dashboard Guru."
+      }
+    };
+
+    const VIEW_LABELS = {
+      home: "Bagian 1 dari 6 • Beranda & Identitas",
+      guide: "Bagian 2 dari 6 • Kurikulum & Panduan",
+      explore: "Bagian 3 dari 6 • Materi & Simulasi",
+      eval: "Bagian 4 dari 6 • LKPD & Aktivitas",
+      report: "Bagian 5 dari 6 • Evaluasi, Rekap & Refleksi",
+      about: "Bagian 6 dari 6 • Tentang & Referensi"
+    };
+
+    const STORAGE_KEY = "LAB_MEDAN_MAGNET_MH_BLUEPRINT_V2";
+    const VIEW_ORDER = ["home", "guide", "explore", "eval", "report", "about"];
+
+    const DEFAULT_STATE = {
+      activeView: "home",
+      activeTopicId: "medan",
+      activeExamType: "Pretest",
+      startedAt: Date.now(),
+      theme: "dark",
+      fontLarge: false,
+      audioEnabled: true,
+      animRunning: true,
+      navHidden: false,
+      presentationMode: false,
+      teacherUnlocked: false,
+      user: { name: "", className: "", mode: "Pretest" },
+      progress: {
+        exploreCompleted: false,
+        rightOrient: "U-S",
+        distanceCm: 4,
+        glossaryOpened: []
+      },
+      lkpd: { q1: "", q2: "", q3: "", completed: false },
+      exams: {
+        Pretest: { answers: {}, score100: 0, correct: 0, attempts: 0, submitted: false },
+        Kuis: { answers: {}, score100: 0, correct: 0, attempts: 0, submitted: false },
+        Posttest: { answers: {}, score100: 0, correct: 0, attempts: 0, submitted: false }
+      },
+      reflection: "",
+      history: []
+    };
+
+    function showError(msg) {
+      const banner = document.getElementById("error-banner");
+      const txt = document.getElementById("error-text");
+      if (banner && txt) {
+        txt.textContent = msg;
+        banner.style.display = "flex";
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          user: { ...DEFAULT_STATE.user, ...(parsed.user || {}) },
+          progress: { ...DEFAULT_STATE.progress, ...(parsed.progress || {}) },
+          lkpd: { ...DEFAULT_STATE.lkpd, ...(parsed.lkpd || {}) },
+          exams: {
+            Pretest: { ...DEFAULT_STATE.exams.Pretest, ...(parsed.exams?.Pretest || {}) },
+            Kuis: { ...DEFAULT_STATE.exams.Kuis, ...(parsed.exams?.Kuis || {}) },
+            Posttest: { ...DEFAULT_STATE.exams.Posttest, ...(parsed.exams?.Posttest || {}) }
+          }
+        };
+      } catch (e) {
+        showError("Data lokal sebelumnya tidak dapat dibaca; sesi dimulai ulang dengan aman.");
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let STATE = loadState();
+    let pulseOffset = 0;
+    let forceImpulse = 0;
+
+    function saveState(msg = "Tersimpan Lokal") {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+        const el = document.getElementById("save-status");
+        if (el) el.textContent = msg;
+      } catch (e) {
+        showError("Gagal menyimpan ke penyimpanan lokal peramban. Pastikan mode privat tidak memblokir penyimpanan.");
+      }
+    }
+
+    function updateNetworkBadge() {
+      const badge = document.getElementById("net-status");
+      if (!badge) return;
+      if (navigator.onLine) {
+        badge.textContent = "Online • Siap Offline";
+        badge.classList.remove("status-offline");
+      } else {
+        badge.textContent = "Mode Offline Aktif";
+        badge.classList.add("status-offline");
+      }
+    }
+
+    function beep(freq = 640, ms = 75) {
+      if (!STATE.audioEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.value = 0.035;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, ms);
+      } catch (e) {}
+    }
+
+    function initContent() {
+      document.getElementById("app-title").textContent = MEDIA_DATA.meta.title;
+      document.getElementById("app-meta").textContent =
+        `${MEDIA_DATA.meta.level} • ${MEDIA_DATA.meta.subject} • Mansyur Hidayat • ${MEDIA_DATA.meta.version}`;
+
+      document.getElementById("home-intro").textContent = MEDIA_DATA.home.intro;
+      document.getElementById("home-target").textContent = MEDIA_DATA.home.target;
+      document.getElementById("home-goal").textContent = MEDIA_DATA.home.goal;
+      document.getElementById("home-author").textContent = MEDIA_DATA.home.author;
+
+      document.getElementById("guide-cp").textContent = MEDIA_DATA.guide.cp;
+      document.getElementById("guide-tp").innerHTML =
+        MEDIA_DATA.guide.tp.map((t) => `<li>${t}</li>`).join("");
+      document.getElementById("guide-prereq").textContent = MEDIA_DATA.guide.prereq;
+      document.getElementById("guide-flow").innerHTML =
+        MEDIA_DATA.guide.flow.map((f) => `<li>${f}</li>`).join("");
+      document.getElementById("guide-tech").textContent = MEDIA_DATA.guide.tech;
+      document.getElementById("concept-map-grid").innerHTML =
+        MEDIA_DATA.guide.conceptMap.map((m) => `
+          <div class="map-node">
+            <strong>${m.node}</strong>
+            <span>${m.desc}</span>
+          </div>
+        `).join("");
+
+      const tabsWrap = document.getElementById("topic-tabs");
+      tabsWrap.innerHTML = "";
+      MEDIA_DATA.topics.forEach((tp) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-ghost topic-tab" + (tp.id === STATE.activeTopicId ? " is-active" : "");
+        btn.textContent = tp.tab;
+        btn.dataset.topic = tp.id;
+        btn.addEventListener("click", () => {
+          STATE.activeTopicId = tp.id;
+          beep(700, 65);
+          renderTopic();
+          saveState("Topik Disimpan");
+        });
+        tabsWrap.appendChild(btn);
+      });
+
+      const glosWrap = document.getElementById("glossary-chips");
+      glosWrap.innerHTML = "";
+      MEDIA_DATA.glossary.forEach((item) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "glossary-chip";
+        chip.textContent = item.term;
+        chip.addEventListener("click", () => {
+          beep(780, 70);
+          const box = document.getElementById("glossary-box");
+          box.style.display = "block";
+          box.innerHTML = `<strong>${item.term}:</strong> ${item.desc}`;
+          if (!STATE.progress.glossaryOpened.includes(item.term)) {
+            STATE.progress.glossaryOpened.push(item.term);
+            renderProgress();
+            saveState("Glosarium Tercatat");
+          }
+        });
+        glosWrap.appendChild(chip);
+      });
+
+      document.getElementById("topic-source").textContent = MEDIA_DATA.sourceNote;
+      document.getElementById("lkpd-steps").innerHTML =
+        MEDIA_DATA.lkpdSteps.map((s) => `<li>${s}</li>`).join("");
+
+      document.getElementById("about-profile").textContent = MEDIA_DATA.about.profile;
+      document.getElementById("about-dev").textContent = MEDIA_DATA.about.dev;
+      document.getElementById("about-license").textContent = MEDIA_DATA.about.license;
+      document.getElementById("about-refs").innerHTML =
+        MEDIA_DATA.about.refs.map((r) => `<li>${r}</li>`).join("");
+      document.getElementById("about-credits").textContent = MEDIA_DATA.about.credits;
+      document.getElementById("about-version").textContent = MEDIA_DATA.about.changelog;
+    }
+
+    function renderTopic() {
+      const topic = MEDIA_DATA.topics.find((t) => t.id === STATE.activeTopicId) || MEDIA_DATA.topics[0];
+      document.querySelectorAll(".topic-tab").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.topic === topic.id);
+      });
+      document.getElementById("topic-title").textContent = topic.title;
+      document.getElementById("topic-desc").textContent = topic.desc;
+      document.getElementById("topic-points").innerHTML =
+        topic.points.map((p) => `<li>${p}</li>`).join("");
+      document.getElementById("topic-summary").textContent = topic.summary;
+    }
+
+    function renderLkpdFields() {
+      const idText = STATE.user.name
+        ? `${STATE.user.name} (${STATE.user.className || "-"}) — Tanggal: ${new Date().toLocaleDateString("id-ID")}`
+        : "Belum diisi (silakan isi identitas di Beranda)";
+      document.getElementById("lkpd-identity").textContent = idText;
+      document.getElementById("lkpd-q1").value = STATE.lkpd.q1 || "";
+      document.getElementById("lkpd-q2").value = STATE.lkpd.q2 || "";
+      document.getElementById("lkpd-q3").value = STATE.lkpd.q3 || "";
+    }
+
+    function renderExamQuestions() {
+      const type = STATE.activeExamType;
+      const questions = MEDIA_DATA.examBank[type] || MEDIA_DATA.examBank.Pretest;
+      const examState = STATE.exams[type];
+
+      document.querySelectorAll(".exam-tab").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.exam === type);
+      });
+
+      document.getElementById("exam-rule-info").textContent =
+        `Paket aktif: ${type} • Jumlah: ${questions.length} soal (bobot 25 poin/soal, nilai maksimal 100). Pembahasan otomatis muncul setelah jawaban dikirim.`;
+
+      const quizList = document.getElementById("quiz-list");
+      quizList.innerHTML = questions.map((q, idx) => {
+        const opts = q.options.map((opt, oIdx) => {
+          const chk = examState.answers[q.id] === oIdx ? "checked" : "";
+          return `
+            <label class="option-item">
+              <input type="radio" name="${q.id}" value="${oIdx}" ${chk} />
+              <span>${opt}</span>
+            </label>
+          `;
+        }).join("");
+        return `
+          <div class="question-block">
+            <p><strong>Soal ${idx + 1} (${q.tp}):</strong> ${q.question}</p>
+            ${opts}
+          </div>
+        `;
+      }).join("");
+
+      quizList.querySelectorAll('input[type="radio"]').forEach((inp) => {
+        inp.addEventListener("change", (e) => {
+          STATE.exams[type].answers[e.target.name] = Number(e.target.value);
+          saveState("Jawaban Tersimpan");
+        });
+      });
+
+      document.getElementById("quiz-feedback").style.display = "none";
+    }
+
+    function getSimMetrics() {
+      const orient = STATE.progress.rightOrient;
+      const dist = Number(STATE.progress.distanceCm) || 4;
+      const innerRightPole = orient === "U-S" ? "U" : "S";
+      const isAttract = innerRightPole !== "S";
+      const interactionText = isAttract
+        ? "TARIK-MENARIK (Kutub S bertemu Kutub U)"
+        : "TOLAK-MENOLAK (Kutub S bertemu Kutub S)";
+
+      let strengthLabel = "Sangat Kuat";
+      let strengthRatio = 1.0 - (dist - 1) * 0.08;
+      if (dist > 7) strengthLabel = "Lemah";
+      else if (dist > 4) strengthLabel = "Sedang";
+
+      return { orient, dist, innerRightPole, isAttract, interactionText, strengthLabel, strengthRatio };
+    }
+
+    function updateSimReadout() {
+      const m = getSimMetrics();
+      document.getElementById("sel-magnet-b-orient").value = m.orient;
+      document.getElementById("rng-distance").value = m.dist;
+      document.getElementById("lbl-distance").textContent = String(m.dist);
+      document.getElementById("btn-toggle-anim").textContent =
+        STATE.animRunning ? "Jeda Animasi" : "Jalankan Animasi";
+
+      document.getElementById("sim-readout").innerHTML =
+        `<strong>Interaksi:</strong> ${m.interactionText} • <strong>Kuat Medan (${m.dist} cm):</strong> ${m.strengthLabel}`;
+    }
+
+    function drawMagnetBar(ctx, x, y, w, h, leftPole, rightPole) {
+      const half = w / 2;
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, 9);
+      ctx.clip();
+
+      const gradL = ctx.createLinearGradient(x, y, x + half, y + h);
+      if (leftPole === "U") {
+        gradL.addColorStop(0, "#f87171");
+        gradL.addColorStop(1, "#dc2626");
+      } else {
+        gradL.addColorStop(0, "#60a5fa");
+        gradL.addColorStop(1, "#2563eb");
+      }
+      ctx.fillStyle = gradL;
+      ctx.fillRect(x, y, half, h);
+
+      const gradR = ctx.createLinearGradient(x + half, y, x + w, y + h);
+      if (rightPole === "U") {
+        gradR.addColorStop(0, "#f87171");
+        gradR.addColorStop(1, "#dc2626");
+      } else {
+        gradR.addColorStop(0, "#60a5fa");
+        gradR.addColorStop(1, "#2563eb");
+      }
+      ctx.fillStyle = gradR;
+      ctx.fillRect(x + half, y, half, h);
+
+      ctx.restore();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, 9);
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 16px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(leftPole, x + half / 2, y + h / 2);
+      ctx.fillText(rightPole, x + half + half / 2, y + h / 2);
+    }
+
+    function drawCompass(ctx, cx, cy, angleRad, radius = 23) {
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#fbbf24";
+      ctx.stroke();
+
+      ctx.rotate(angleRad);
+
+      ctx.beginPath();
+      ctx.moveTo(0, -radius + 5);
+      ctx.lineTo(5, 0);
+      ctx.lineTo(-5, 0);
+      ctx.closePath();
+      ctx.fillStyle = "#ef4444";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(0, radius - 5);
+      ctx.lineTo(5, 0);
+      ctx.lineTo(-5, 0);
+      ctx.closePath();
+      ctx.fillStyle = "#3b82f6";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = "#fbbf24";
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function renderCanvasFrame() {
+      const canvas = document.getElementById("sim-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      const m = getSimMetrics();
+
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.1)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 40) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += 40) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      const magW = 148;
+      const magH = 46;
+      const centerY = h * 0.56;
+      const gapPx = 24 + (m.dist - 1) * 20;
+      const totalSpan = magW * 2 + gapPx;
+      const startX = (w - totalSpan) / 2;
+
+      const dirSign = m.isAttract ? 1 : -1;
+      const shiftPx = forceImpulse * dirSign * 14;
+
+      const leftX = startX + shiftPx * 0.4;
+      const rightX = Math.max(leftX + magW + 10, startX + magW + gapPx - shiftPx);
+
+      const activeLines = m.dist <= 4 ? 5 : m.dist <= 7 ? 3 : 2;
+      ctx.save();
+      ctx.strokeStyle = `rgba(34, 211, 238, ${0.3 + m.strengthRatio * 0.55})`;
+      ctx.lineWidth = 2;
+
+      for (let i = 1; i <= activeLines; i++) {
+        const arcH = 28 + i * 16;
+        ctx.beginPath();
+        ctx.moveTo(leftX + magW * 0.75, centerY - magH / 2);
+        ctx.bezierCurveTo(
+          leftX + magW * 0.8, centerY - magH / 2 - arcH,
+          rightX + magW * 0.2, centerY - magH / 2 - arcH,
+          rightX + magW * 0.25, centerY - magH / 2
+        );
+        ctx.stroke();
+
+        const t = ((pulseOffset * 0.012 + i * 0.2) % 1 + 1) % 1;
+        const p0x = leftX + magW * 0.75, p0y = centerY - magH / 2;
+        const p1x = leftX + magW * 0.8, p1y = centerY - magH / 2 - arcH;
+        const p2x = rightX + magW * 0.2, p2y = centerY - magH / 2 - arcH;
+        const p3x = rightX + magW * 0.25, p3y = centerY - magH / 2;
+
+        const inv = 1 - t;
+        const px = inv ** 3 * p0x + 3 * inv ** 2 * t * p1x + 3 * inv * t ** 2 * p2x + t ** 3 * p3x;
+        const py = inv ** 3 * p0y + 3 * inv ** 2 * t * p1y + 3 * inv * t ** 2 * p2y + t ** 3 * p3y;
+
+        ctx.beginPath();
+        ctx.arc(px, py, 4.8, 0, Math.PI * 2);
+        ctx.fillStyle = "#fbbf24";
+        ctx.fill();
+      }
+      ctx.restore();
+
+      drawMagnetBar(ctx, leftX, centerY - magH / 2, magW, magH, "U", "S");
+      const rLeft = m.orient === "U-S" ? "U" : "S";
+      const rRight = m.orient === "U-S" ? "S" : "U";
+      drawMagnetBar(ctx, rightX, centerY - magH / 2, magW, magH, rLeft, rRight);
+
+      const midX = (leftX + magW + rightX) / 2;
+      const compassAngle = m.isAttract
+        ? Math.PI / 2 + Math.sin(pulseOffset * 0.05) * 0.12
+        : -Math.PI / 2 + Math.cos(pulseOffset * 0.05) * 0.15;
+
+      drawCompass(ctx, midX, 62, compassAngle, 23);
+      drawCompass(ctx, midX, h - 54, -compassAngle, 21);
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "700 13px system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(`Jarak: ${m.dist} cm | Kuat Medan: ${m.strengthLabel}`, 16, 26);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = m.isAttract ? "#34d399" : "#f87171";
+      ctx.fillText(m.isAttract ? "Interaksi: TARIK-MENARIK" : "Interaksi: TOLAK-MENOLAK", w - 16, 26);
+
+      if (STATE.animRunning) pulseOffset += 1;
+      if (forceImpulse > 0.01) forceImpulse *= 0.92;
+      else forceImpulse = 0;
+
+      requestAnimationFrame(renderCanvasFrame);
+    }
+
+    function renderProgress() {
+      let pct = 0;
+      if (STATE.user.name.trim()) pct += 15;
+      if (STATE.exams.Pretest.submitted) pct += 15;
+      if (STATE.progress.exploreCompleted) pct += 25;
+      if (STATE.progress.glossaryOpened.length > 0) pct += 10;
+      if (STATE.lkpd.completed) pct += 15;
+      if (STATE.exams.Posttest.submitted || STATE.exams.Kuis.submitted) pct += 20;
+
+      document.getElementById("home-progress").textContent = `${pct}%`;
+      document.getElementById("home-progress-bar").style.width = `${pct}%`;
+      document.getElementById("home-session-resume").textContent =
+        STATE.user.name ? `Lanjutkan sesi: ${STATE.user.name}` : "Sesi Baru";
+    }
+
+    function renderReport() {
+      const type = STATE.activeExamType;
+      const questions = MEDIA_DATA.examBank[type] || MEDIA_DATA.examBank.Pretest;
+      const ex = STATE.exams[type];
+      const elapsedSec = Math.max(1, Math.round((Date.now() - STATE.startedAt) / 1000));
+
+      document.getElementById("rep-score").textContent = `${ex.score100} / 100`;
+      document.getElementById("rep-correct-count").textContent =
+        `${ex.correct} dari ${questions.length} soal benar (${type})`;
+      document.getElementById("rep-duration").textContent = `${elapsedSec} detik`;
+
+      const totalAttempts =
+        STATE.exams.Pretest.attempts + STATE.exams.Kuis.attempts + STATE.exams.Posttest.attempts;
+      document.getElementById("rep-attempts").textContent = String(totalAttempts);
+      document.getElementById("txt-reflection").value = STATE.reflection || "";
+
+      const count = STATE.history.length;
+      const avg = count
+        ? Math.round(STATE.history.reduce((acc, r) => acc + (Number(r.score100) || 0), 0) / count)
+        : 0;
+      document.getElementById("rep-class-avg").textContent = `Rata-rata: ${avg}`;
+      document.getElementById("rep-class-count").textContent = `${count} catatan tersimpan`;
+
+      const tpGroups = { "TP-1": [], "TP-2": [], "TP-3": [] };
+      questions.forEach((q) => {
+        const isCorrect = ex.answers[q.id] === q.answer ? 1 : 0;
+        if (tpGroups[q.tp]) tpGroups[q.tp].push(isCorrect);
+      });
+      document.getElementById("tp-mastery-list").innerHTML = Object.entries(tpGroups).map(([tp, arr]) => {
+        const right = arr.reduce((a, b) => a + b, 0);
+        const pct = arr.length ? Math.round((right / arr.length) * 100) : 0;
+        return `<li><strong>${tp} (${type}):</strong> ${right}/${arr.length} benar (${pct}%)</li>`;
+      }).join("");
+
+      const teacherBody = document.getElementById("teacher-dashboard-body");
+      teacherBody.style.display = STATE.teacherUnlocked ? "block" : "none";
+
+      const tbody = document.getElementById("history-tbody");
+      if (!STATE.history.length) {
+        tbody.innerHTML = `<tr><td colspan="8">Belum ada data riwayat tersimpan.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = STATE.history.slice().reverse().map((row) => `
+        <tr>
+          <td>${escapeHtml(row.timestamp)}</td>
+          <td>${escapeHtml(row.name)}</td>
+          <td>${escapeHtml(row.className)}</td>
+          <td>${escapeHtml(row.mode)}</td>
+          <td>${row.score100}/100</td>
+          <td>${row.durationSec}</td>
+          <td>${escapeHtml(row.lkpdStatus || "-")}</td>
+          <td>${escapeHtml(row.reflection || "-")}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderGlobalControls() {
+      document.documentElement.setAttribute("data-theme", STATE.theme);
+      document.getElementById("btn-theme").textContent =
+        STATE.theme === "dark" ? "Tema: Gelap" : "Tema: Terang";
+
+      document.documentElement.style.setProperty("--font-scale", STATE.fontLarge ? "1.15" : "1");
+      document.getElementById("btn-font").textContent = STATE.fontLarge ? "A- Huruf" : "A+ Huruf";
+
+      const audioBtn = document.getElementById("btn-audio");
+      audioBtn.textContent = STATE.audioEnabled ? "Audio: Aktif" : "Audio: Senyap";
+      audioBtn.setAttribute("aria-pressed", String(STATE.audioEnabled));
+
+      document.body.classList.toggle("is-nav-hidden", STATE.navHidden);
+      document.getElementById("btn-hide-nav").textContent =
+        STATE.navHidden ? "Tampilkan Menu" : "Sembunyikan Menu";
+
+      document.body.classList.toggle("is-presentation", STATE.presentationMode);
+      document.getElementById("btn-present").textContent =
+        STATE.presentationMode ? "Keluar Mode IFP" : "Mode IFP";
+    }
+
+    function setView(view) {
+      if (!VIEW_ORDER.includes(view)) return;
+      STATE.activeView = view;
+      beep(540, 60);
+      document.querySelectorAll(".view-panel").forEach((p) => {
+        p.classList.toggle("is-active", p.id === `view-${view}`);
+      });
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.view === view);
+      });
+      document.getElementById("footer-pos").textContent = VIEW_LABELS[view] || "";
+      if (view === "eval") renderLkpdFields();
+      if (view === "report") {
+        renderExamQuestions();
+        renderReport();
+      }
+      saveState();
+    }
+
+    function exportCSV() {
+      const headers = [
+        "Waktu", "Nama", "Kelas", "Paket", "Nilai_100", "Benar", "Total_Soal",
+        "Durasi_Detik", "Status_LKPD", "Kesimpulan_LKPD", "Refleksi"
+      ];
+      const rows = STATE.history.map((r) => [
+        r.timestamp, r.name, r.className, r.mode, r.score100, r.correct, r.total,
+        r.durationSec, r.lkpdStatus || "-", r.lkpdSummary || "-", r.reflection || ""
+      ]);
+      const lines = [headers, ...rows].map((line) =>
+        line.map((c) => `"${String(c ?? "").replaceAll('"', '""')}"`).join(",")
+      );
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `rekap-lab-medan-magnet-mansyur-hidayat-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      beep(860, 100);
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function hideLoadingScreen() {
+      const loader = document.getElementById("loading-screen");
+      if (loader) loader.classList.add("is-hidden");
+    }
+
+    function bindEvents() {
+      document.getElementById("btn-skip-loader").addEventListener("click", hideLoadingScreen);
+      setTimeout(hideLoadingScreen, 950);
+
+      document.getElementById("btn-dismiss-error").addEventListener("click", () => {
+        document.getElementById("error-banner").style.display = "none";
+      });
+
+      window.addEventListener("online", updateNetworkBadge);
+      window.addEventListener("offline", updateNetworkBadge);
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setView(btn.dataset.view));
+      });
+
+      document.getElementById("btn-prev").addEventListener("click", () => {
+        const i = VIEW_ORDER.indexOf(STATE.activeView);
+        if (i > 0) setView(VIEW_ORDER[i - 1]);
+      });
+
+      document.getElementById("btn-next").addEventListener("click", () => {
+        const i = VIEW_ORDER.indexOf(STATE.activeView);
+        if (i < VIEW_ORDER.length - 1) setView(VIEW_ORDER[i + 1]);
+      });
+
+      document.getElementById("btn-start").addEventListener("click", () => setView("guide"));
+      document.getElementById("btn-quick-guide").addEventListener("click", () => setView("guide"));
+
+      document.getElementById("inp-name").value = STATE.user.name;
+      document.getElementById("inp-class").value = STATE.user.className;
+      document.getElementById("sel-mode").value = STATE.user.mode;
+
+      document.getElementById("identity-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        STATE.user.name = document.getElementById("inp-name").value.trim();
+        STATE.user.className = document.getElementById("inp-class").value.trim();
+        STATE.user.mode = document.getElementById("sel-mode").value;
+        if (["Pretest", "Posttest"].includes(STATE.user.mode)) {
+          STATE.activeExamType = STATE.user.mode;
+        }
+        saveState("Identitas Tersimpan");
+        renderProgress();
+        renderLkpdFields();
+        beep(760, 90);
+        alert("Identitas sesi belajar tersimpan.");
+      });
+
+      document.getElementById("sel-magnet-b-orient").addEventListener("change", (e) => {
+        STATE.progress.rightOrient = e.target.value;
+        forceImpulse = 1;
+        updateSimReadout();
+        beep(680, 70);
+        saveState("Orientasi Disimpan");
+      });
+
+      document.getElementById("rng-distance").addEventListener("input", (e) => {
+        STATE.progress.distanceCm = Number(e.target.value);
+        updateSimReadout();
+        saveState("Jarak Disimpan");
+      });
+
+      document.getElementById("btn-test-force").addEventListener("click", () => {
+        forceImpulse = 1.35;
+        const m = getSimMetrics();
+        beep(m.isAttract ? 780 : 460, 120);
+      });
+
+      document.getElementById("btn-toggle-anim").addEventListener("click", () => {
+        STATE.animRunning = !STATE.animRunning;
+        updateSimReadout();
+        saveState("Status Animasi Disimpan");
+      });
+
+      document.getElementById("btn-mark-explore").addEventListener("click", () => {
+        STATE.progress.exploreCompleted = true;
+        saveState("Eksplorasi Selesai");
+        renderProgress();
+        beep(820, 100);
+        alert("Materi & simulasi ditandai selesai.");
+      });
+
+      document.getElementById("lkpd-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        STATE.lkpd.q1 = document.getElementById("lkpd-q1").value.trim();
+        STATE.lkpd.q2 = document.getElementById("lkpd-q2").value.trim();
+        STATE.lkpd.q3 = document.getElementById("lkpd-q3").value.trim();
+        STATE.lkpd.completed = true;
+        saveState("LKPD Tersimpan");
+        renderProgress();
+        beep(800, 100);
+
+        const fb = document.getElementById("lkpd-feedback");
+        fb.style.display = "block";
+        fb.innerHTML = "<strong>LKPD Tersimpan!</strong> Hasil pengamatan dan kesimpulanmu sudah tercatat.";
+      });
+
+      document.querySelectorAll(".exam-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          STATE.activeExamType = btn.dataset.exam;
+          renderExamQuestions();
+          renderReport();
+          saveState("Paket Asesmen Dipilih");
+        });
+      });
+
+      document.getElementById("quiz-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const type = STATE.activeExamType;
+        const questions = MEDIA_DATA.examBank[type];
+        const ex = STATE.exams[type];
+
+        let correct = 0;
+        const notes = questions.map((q, idx) => {
+          const ok = ex.answers[q.id] === q.answer;
+          if (ok) correct += 1;
+          return `<li><strong>Soal ${idx + 1} (${q.tp}):</strong> ${ok ? "Benar" : "Perlu diperbaiki"} — ${q.explanation}</li>`;
+        });
+
+        const score100 = Math.round((correct / questions.length) * 100);
+        ex.score100 = score100;
+        ex.correct = correct;
+        ex.attempts += 1;
+        ex.submitted = true;
+
+        const durationSec = Math.max(1, Math.round((Date.now() - STATE.startedAt) / 1000));
+        STATE.history.push({
+          timestamp: new Date().toLocaleString("id-ID"),
+          name: STATE.user.name || "Anonim",
+          className: STATE.user.className || "-",
+          mode: type,
+          score100,
+          correct,
+          total: questions.length,
+          durationSec,
+          lkpdStatus: STATE.lkpd.completed ? "Selesai" : "Belum",
+          lkpdSummary: STATE.lkpd.q3 || "",
+          reflection: STATE.reflection || ""
+        });
+
+        saveState("Hasil Evaluasi Tercatat");
+        renderProgress();
+        renderReport();
+        beep(score100 >= 75 ? 880 : 420, 140);
+
+        const fb = document.getElementById("quiz-feedback");
+        fb.style.display = "block";
+        fb.className = `feedback-msg ${score100 >= 75 ? "feedback-ok" : "feedback-err"}`;
+        fb.innerHTML = `
+          <strong>Nilai ${type}: ${score100} / 100 (${correct} dari ${questions.length} soal benar)</strong>
+          <ul style="margin:0.45rem 0 0 1.1rem;">${notes.join("")}</ul>
+        `;
+      });
+
+      document.getElementById("btn-save-reflection").addEventListener("click", () => {
+        STATE.reflection = document.getElementById("txt-reflection").value.trim();
+        if (STATE.history.length > 0) {
+          STATE.history[STATE.history.length - 1].reflection = STATE.reflection;
+        }
+        saveState("Refleksi Tersimpan");
+        renderReport();
+        beep(720, 90);
+        alert("Refleksi peserta didik tersimpan.");
+      });
+
+      document.getElementById("btn-toggle-teacher").addEventListener("click", () => {
+        if (!STATE.teacherUnlocked) {
+          const pin = prompt("Masukkan kode akses guru (default: GURU2026):");
+          if (pin !== "GURU2026") {
+            showError("Kode akses panel guru tidak sesuai.");
+            return;
+          }
+          STATE.teacherUnlocked = true;
+        } else {
+          STATE.teacherUnlocked = false;
+        }
+        renderReport();
+        saveState("Status Panel Guru Diperbarui");
+      });
+
+      document.getElementById("btn-export-csv").addEventListener("click", exportCSV);
+
+      document.getElementById("btn-clear-history").addEventListener("click", () => {
+        if (!confirm("Hapus seluruh riwayat lokal pada perangkat ini?")) return;
+        STATE.history = [];
+        saveState("Riwayat Dihapus");
+        renderReport();
+      });
+
+      // Global Controls
+      document.getElementById("btn-theme").addEventListener("click", () => {
+        STATE.theme = STATE.theme === "dark" ? "light" : "dark";
+        renderGlobalControls();
+        saveState("Tema Diperbarui");
+      });
+
+      document.getElementById("btn-font").addEventListener("click", () => {
+        STATE.fontLarge = !STATE.fontLarge;
+        renderGlobalControls();
+        saveState("Ukuran Huruf Diperbarui");
+      });
+
+      document.getElementById("btn-audio").addEventListener("click", () => {
+        STATE.audioEnabled = !STATE.audioEnabled;
+        renderGlobalControls();
+        saveState("Audio Diperbarui");
+      });
+
+      document.getElementById("btn-hide-nav").addEventListener("click", () => {
+        STATE.navHidden = !STATE.navHidden;
+        renderGlobalControls();
+        saveState("Tampilan Menu Diperbarui");
+      });
+
+      document.getElementById("btn-present").addEventListener("click", () => {
+        STATE.presentationMode = !STATE.presentationMode;
+        renderGlobalControls();
+        saveState("Mode Presentasi IFP Diperbarui");
+      });
+
+      document.getElementById("btn-fullscreen").addEventListener("click", async () => {
+        try {
+          if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+          } else {
+            await document.exitFullscreen();
+          }
+        } catch (err) {
+          showError("Peramban atau mode embed membatasi tampilan layar penuh otomatis.");
+        }
+      });
+    }
+
+    initContent();
+    bindEvents();
+    updateNetworkBadge();
+    renderGlobalControls();
+    renderTopic();
+    renderLkpdFields();
+    renderExamQuestions();
+    updateSimReadout();
+    renderProgress();
+    setView(STATE.activeView);
+    requestAnimationFrame(renderCanvasFrame);
+  </script>
+</body>
+</html>
